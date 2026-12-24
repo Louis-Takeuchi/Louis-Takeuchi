@@ -34,7 +34,8 @@
   }
 
   function build(fn) {
-    const points = [];
+    const points = new Float32Array(65 * 860 * 4);
+    let offset = 0;
     for (let i = 0; i < 65; i++) {
       const v = i / 65 * tau;
       for (let j = 0; j < 860; j++) {
@@ -42,10 +43,13 @@
         const fuzzy = Math.random() ** 9;
         const r = 1 + (Math.random() - .5) * (.012 + 1.9*fuzzy);
         const [x,y,z] = fn(t, v + Math.random()*.005, r);
-        points.push(x,y,z, (1-fuzzy*.75) * (.68+Math.random()*.33));
+        points[offset++] = x;
+        points[offset++] = y;
+        points[offset++] = z;
+        points[offset++] = (1-fuzzy*.75) * (.68+Math.random()*.33);
       }
     }
-    return new Float32Array(points);
+    return points;
   }
 
   const shapes = [
@@ -63,7 +67,16 @@
   let playing = !motion.matches;
   let visible = false;
   let frame;
+  let interactionFrame;
   let lastTime;
+
+  function requestDraw() {
+    if (interactionFrame) return;
+    interactionFrame = requestAnimationFrame(() => {
+      interactionFrame = null;
+      draw();
+    });
+  }
 
   function draw() {
     const w = canvas.width, h = canvas.height;
@@ -92,7 +105,7 @@
 
   function syncPlayback() {
     cancelAnimationFrame(frame);
-    if (playing && visible && !drag) {
+    if (playing && visible && !drag && !document.hidden) {
       lastTime = performance.now();
       frame = requestAnimationFrame(animate);
     }
@@ -121,6 +134,19 @@
     playing = !motion.matches;
     syncPlayback();
   });
+  document.addEventListener('visibilitychange', syncPlayback);
+  canvas.addEventListener('keydown', event => {
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    switch (event.key) {
+      case 'ArrowLeft': angle -= .12; break;
+      case 'ArrowRight': angle += .12; break;
+      case 'ArrowUp': pitch -= .12; break;
+      case 'ArrowDown': pitch += .12; break;
+      default: return;
+    }
+    event.preventDefault();
+    requestDraw();
+  });
   canvas.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
     canvas.setPointerCapture(event.pointerId);
@@ -131,7 +157,7 @@
     if (!drag || !event.isPrimary) return;
     angle = drag.angle + (event.clientX - drag.x) * .009;
     pitch = drag.pitch + (event.clientY - drag.y) * .009;
-    draw();
+    requestDraw();
   });
   canvas.addEventListener('lostpointercapture', () => {
     drag = null;
