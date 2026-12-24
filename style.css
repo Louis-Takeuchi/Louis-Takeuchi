@@ -111,13 +111,22 @@ h3 small { color: var(--gray); font-weight: 480; font-size: 14px; }
 .works article:hover img { transform: scale(1.045); }
 .works button:hover .arrow { translate: 3px -3px; }
 .works button:focus-visible::before { outline: 2px solid; outline-offset: 5px; }
-.honors { margin-top: clamp(64px, 6vw, 96px); }
+.honors { margin-top: clamp(64px, 6vw, 96px); scroll-margin-top: 32px; }
 .honors h3 { display: flex; align-items: baseline; gap: 20px; font-size: 32px; letter-spacing: -.045em; font-weight: 570; }
 .honors h3 small { letter-spacing: .02em; }
-.honors ul { list-style: none; padding: 0; margin-top: 24px; }
-.honors li { display: grid; align-items: baseline; grid-template-columns: 10% 1fr auto; column-gap: 16px; border-top: 1px solid var(--line); padding-block: 22px; line-height: 1.65; font-size: 16px; font-weight: 535; }
-.honors time { font: 14px "Courier New", monospace; color: var(--gray); }
-.honors strong { color: var(--blue); font-size: 14px; font-weight: 550; }
+.honors ul { list-style: none; padding: 0; margin-top: 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px clamp(26px, 3vw, 54px); }
+.award-photo { display: block; position: relative; width: 100%; aspect-ratio: 1.6; border-radius: 12px; overflow: hidden; background: #f1f4fa; cursor: zoom-in; }
+.award-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+.award-photo .matsue { object-position: center 56%; }
+.award-photo .ibaraki { object-position: center bottom; }
+.award-photo .arrow { position: absolute; bottom: 14px; right: 14px; width: 34px; height: 34px; padding: 8px; border-radius: 50%; background: white; transition: .2s; }
+.award-photo:hover img { transform: scale(1.025); }
+.award-photo:hover .arrow { background: var(--blue); color: white; }
+.honors a { display: flex; width: fit-content; align-items: baseline; gap: 8px; font-size: clamp(16px, 1.35vw, 21px); line-height: 1.5; font-weight: 640; margin: 18px 0 7px; }
+.honors a:hover { color: var(--blue); }
+.event-name { display: inline-block; }
+.honors a .arrow { flex: none; width: .95em; height: .95em; align-self: center; }
+.honors strong { display: block; color: var(--blue); font-size: 14px; line-height: 1.7; font-weight: 550; }
 .story { display: grid; grid-template-columns: 37% 1fr; align-items: start; gap: 10%; }
 .story-intro { position: sticky; top: 9vh; }
 .story figure { margin-top: clamp(32px, 4vw, 68px); }
@@ -156,8 +165,11 @@ dialog h2 { font-size: clamp(24px, 3vw, 34px); margin-bottom: 22px; letter-spaci
 dialog h3 { margin: 30px 0 10px; font-size: 18px; }
 dialog ul { list-style: none; padding: 0; }
 dialog li { padding-block: 10px; border-top: 1px solid var(--line); line-height: 1.8; }
-.awards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-.awards img { width: 100%; border-radius: 8px; aspect-ratio: 1.2; object-fit: cover; object-position: center 65%; }
+#photo-viewer { width: fit-content; max-width: min(92vw, 1100px); border-radius: 12px; }
+#photo-viewer .close { position: absolute; top: 12px; right: 12px; margin: 0; }
+#photo-viewer figure { width: min-content; }
+#photo-viewer img { max-width: min(92vw, 1100px); max-height: 71dvh; width: auto; }
+#photo-viewer figcaption { margin: 0; padding: 16px 20px; font-size: 14px; line-height: 1.7; }
 @media (max-width: 1020px) {
   :root { --gutter: 5.6vw; }
   .bar, nav { gap: 26px; }
@@ -165,8 +177,7 @@ dialog li { padding-block: 10px; border-top: 1px solid var(--line); line-height:
   .works h3 { font-size: 18px; gap: 8px; }
   .works h3 img { width: 26px; }
   .works h3 small { font-size: 12px; }
-  .honors li { grid-template-columns: 50px auto; font-size: 15px; row-gap: 4px; }
-  .honors strong { grid-column: 2; font-size: 13px; }
+  .honors strong { font-size: 13px; }
   .profile, .story { gap: 7%; }
   .profile { grid-template-columns: 38% 1fr; }
   .portrait img { aspect-ratio: 4/5; object-fit: cover; }
@@ -213,8 +224,7 @@ dialog li { padding-block: 10px; border-top: 1px solid var(--line); line-height:
   .works h3 img { width: 32px; }
   .works p { margin-bottom: 6px; }
   .cover { aspect-ratio: 1.55; }
-  .honors li { grid-template-columns: 1fr; padding-block: 17px; }
-  .honors strong { grid-column: 1; }
+  .honors ul { grid-template-columns: 100%; gap: 34px; }
   .story-intro { position: static; }
   .chapters li:not(:last-child) { padding-bottom: 34px; }
   .phase { margin-bottom: 12px; }

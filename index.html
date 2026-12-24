@@ -69,7 +69,7 @@
       <h2>Projects</h2>
       <div class="works">
         <article>
-          <div class="cover keio"><img src="./assets/photos/keio.webp" loading="lazy" alt="慶應医学部主催の健康医療ベンチャー大賞で安心マップについて発表"></div>
+          <div class="cover keio"><img src="./assets/photos/keio.webp" loading="lazy" alt="慶應義塾大学医学部主催の第11回健康医療ベンチャー大賞で安心マップについて発表"></div>
           <h3><img src="./assets/anshin.svg" alt="">安心マップ <small>代表</small></h3>
           <p>行政・医療機関・市民をつなぐ情報基盤。夜間や休日、受診に迷ったときの選択を支えるWebサービスです。</p>
           <button data-project="anshin" aria-haspopup="dialog" aria-label="安心マップの開発と研究">開発と研究 <svg class="arrow diagonal"><use href="#arrow"/></svg></button>
@@ -87,13 +87,41 @@
           <button data-project="cafe" aria-haspopup="dialog" aria-label="哲学カフェの活動と出版">活動と出版 <svg class="arrow diagonal"><use href="#arrow"/></svg></button>
         </article>
       </div>
-      <div class="honors">
+      <div class="honors" id="awards">
         <h3>Awards <small>安心マップの受賞歴</small></h3>
         <ul>
-          <li><time>2026</time><span>第11回 慶應医学部主催 健康医療ベンチャー大賞</span><strong>学生ビジネスチャレンジ部門 第3位</strong></li>
-          <li><time>2026</time><span>TOKYO STARTUP GATEWAY</span><strong>ダブル受賞</strong></li>
-          <li><time>2026</time><span>MATSUE Tech-Product Award</span><strong>ビジョン賞</strong></li>
-          <li><time>2025</time><span>茨城県学生ビジネスプランコンテスト</span><strong>オーディエンス賞を含むダブル受賞</strong></li>
+          <li>
+            <button class="award-photo" aria-haspopup="dialog">
+              <img src="./assets/photos/tsg.webp" loading="lazy" alt="TOKYO STARTUP GATEWAY 2026で特別賞（U18）のトロフィーを手にする竹内琉瑛">
+              <svg class="arrow" aria-hidden="true"><use href="#plus"/></svg>
+            </button>
+            <a href="https://www.metro.tokyo.lg.jp/ja/information/press/2026/12/2026120203">TOKYO STARTUP GATEWAY 2026<svg class="arrow diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <strong>メンバーシップ賞・特別賞（U18）</strong>
+          </li>
+          <li>
+            <button class="award-photo" aria-haspopup="dialog">
+              <img src="./assets/photos/keio-finalist.webp" loading="lazy" alt="第11回健康医療ベンチャー大賞の学生部門2次予選でファイナリストに選ばれ、挨拶する竹内琉瑛">
+              <svg class="arrow" aria-hidden="true"><use href="#plus"/></svg>
+            </button>
+            <a href="https://www.keio.ac.jp/ja/med/event/20261024-25/"><span>第11回 慶應義塾大学医学部 <span class="event-name">健康医療ベンチャー大賞</span></span><svg class="arrow diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <strong>学生ビジネスチャレンジ部門 第3位（2026年）</strong>
+          </li>
+          <li>
+            <button class="award-photo" aria-haspopup="dialog">
+              <img class="matsue" src="./assets/photos/matsue.webp" loading="lazy" alt="MATSUE Tech-Product Award 2026の表彰式でビジョン賞のパネルを受け取る竹内琉瑛">
+              <svg class="arrow" aria-hidden="true"><use href="#plus"/></svg>
+            </button>
+            <a href="https://prtimes.jp/main/html/rd/p/000000041.000151904.html">MATSUE Tech-Product Award 2026<svg class="arrow diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <strong>ビジョン賞</strong>
+          </li>
+          <li>
+            <button class="award-photo" aria-haspopup="dialog">
+              <img class="ibaraki" src="./assets/photos/ibaraki.webp" loading="lazy" alt="茨城県学生ビジネスプランコンテスト2025でオーディエンス賞を受賞した土浦一高社会サービス班">
+              <svg class="arrow" aria-hidden="true"><use href="#plus"/></svg>
+            </button>
+            <a href="https://note.com/ib_entre/n/ne64f3f65fa60">茨城県学生ビジネスプランコンテスト2025<svg class="arrow diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <strong>オーディエンス賞・株式会社サザコーヒー賞</strong>
+          </li>
         </ul>
       </div>
     </section>
@@ -172,6 +200,12 @@
     <button class="circle close" aria-label="閉じる" autofocus><svg class="arrow"><use href="#plus"/></svg></button>
     <div id="detail"></div>
   </dialog>
+  <dialog id="photo-viewer" aria-labelledby="photo-caption">
+    <button class="circle close" aria-label="閉じる" autofocus><svg class="arrow"><use href="#plus"/></svg></button>
+    <figure>
+      <figcaption id="photo-caption"></figcaption>
+    </figure>
+  </dialog>
   <template id="anshin">
     <h2 id="project-title">安心マップ</h2>
     <p>休日の夜、子どもが急に熱を出したら、どこに相談すればいいのか。そんなときに地域の医療情報を見渡せるよう、聞き取りから設計、実装、運用までを手がけています。</p>
@@ -179,10 +213,6 @@
     <p>AIが示す選択肢は、利用者の判断を特定の方向へ誘導していないか。さまざまな背景を持つ800人の架空の利用者を設定し、AIがどんな提案をするかを調べています。安心マップに関する論文をJxivで公開しました。</p>
     <h3>開発に使った技術</h3>
     <p>FastAPI / Next.js / PostgreSQL / PostGIS</p>
-    <div class="awards">
-      <figure><img src="./assets/photos/ibaraki.webp" alt="茨城県学生ビジネスプランコンテストでの表彰"><figcaption>茨城・2025年</figcaption></figure>
-      <figure><img src="./assets/photos/matsue.webp" alt="松江でのビジョン賞の表彰"><figcaption>松江・2026年</figcaption></figure>
-    </div>
   </template>
   <template id="oshisen">
     <h2 id="project-title">オシセン！</h2>

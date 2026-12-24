@@ -24,18 +24,33 @@ document.addEventListener('keydown', event => {
   }
 });
 
-const dialog = document.querySelector('dialog');
 const detail = document.querySelector('#detail');
+const projectDialog = detail.closest('dialog');
 for (const button of document.querySelectorAll('[data-project]')) {
   button.addEventListener('click', () => {
     const template = document.getElementById(button.dataset.project);
     detail.replaceChildren(template.content.cloneNode(true));
-    dialog.showModal();
-    dialog.scrollTop = 0;
+    projectDialog.showModal();
+    projectDialog.scrollTop = 0;
   });
 }
 
-dialog.querySelector('.close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => {
-  if (event.target === dialog) dialog.close();
-});
+const viewer = document.querySelector('#photo-viewer');
+const preview = new Image();
+preview.alt = '';
+viewer.querySelector('figure').prepend(preview);
+for (const button of document.querySelectorAll('.award-photo')) {
+  button.addEventListener('click', () => {
+    const photo = button.querySelector('img');
+    preview.src = photo.src;
+    viewer.querySelector('figcaption').textContent = photo.alt;
+    viewer.showModal();
+  });
+}
+
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+}
