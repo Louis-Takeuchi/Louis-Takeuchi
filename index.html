@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>竹内 琉瑛 | Rui Takeuchi</title>
+  <meta name="description" content="竹内琉瑛のポートフォリオ。安心マップ、オシセン！、哲学カフェでの活動と、人の意思決定からAI・複雑系へと広がる研究の歩み。">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./sculpture.js" defer></script>
+  <script src="./main.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a href="#top" class="brand"><img width="39" height="39" src="./assets/mark.svg" alt="">Rui Takeuchi</a>
+      <nav id="navigation" aria-label="メイン">
+        <a href="#profile">Profile</a>
+        <a href="#projects">Projects</a>
+        <a href="#story">Story</a>
+        <a href="#vision">Vision</a>
+      </nav>
+      <a href="#contact" class="contact-link">Contact <svg class="arrow diagonal"><use href="#arrow"/></svg></a>
+      <button class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="name">
+      <div class="intro">
+        <p class="motto">社会を合理化する。</p>
+        <h1 id="name" lang="en">Rui<br>Takeuchi<span>.</span></h1>
+        <p class="jp-name">竹内 琉瑛</p>
+        <p class="intro-text">医療、選挙、哲学。<br>人の意思決定を支える仕組みをつくっています。</p>
+      </div>
+      <div class="model">
+        <canvas aria-label="青い粒子が描く立体図形。ドラッグで回転できます。"></canvas>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="hero-foot">
+        <a class="scroll mono" href="#profile"><svg class="arrow down"><use href="#arrow"/></svg>Scroll</a>
+        <div class="controls">
+          <span class="mono" aria-live="polite"><b>Fig. 01</b> <span class="shape-name">Trefoil Knot</span></span>
+          <button class="circle prev" aria-label="前の図形"><svg class="arrow back"><use href="#arrow"/></svg></button>
+          <button class="circle pause" aria-label="回転を停止"></button>
+          <button class="circle next" aria-label="次の図形"><svg class="arrow"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="profile" class="profile section wrap">
+      <div class="portrait"><img src="./assets/photos/rui.webp" width="940" height="940" alt="竹内琉瑛のポートレート"></div>
+      <div>
+        <h2>Profile</h2>
+        <h3>竹内 琉瑛 <small>Rui Takeuchi</small></h3>
+        <ul class="facts">
+          <li>2009年1月27日生まれ</li>
+          <li>茨城県立土浦第一高等学校 在学</li>
+          <li>日本科学協会 SMP 第20期生</li>
+          <li>TSGアクセラレーションプログラム採択</li>
+        </ul>
+        <p class="statement">哲学×AIで、社会を変えていく。</p>
+      </div>
+    </section>
+    <section class="section wrap" id="projects">
+      <h2>Projects</h2>
+      <div class="works">
+        <article>
+          <div class="cover keio"><img src="./assets/photos/keio.webp" loading="lazy" alt="慶應医学部主催の健康医療ベンチャー大賞で安心マップについて発表"></div>
+          <h3><img src="./assets/anshin.svg" alt="">安心マップ <small>代表</small></h3>
+          <p>行政・医療機関・市民をつなぐ情報基盤。夜間や休日、受診に迷ったときの選択を支えるWebサービスです。</p>
+          <button data-project="anshin" aria-haspopup="dialog" aria-label="安心マップの開発と研究">開発と研究 <svg class="arrow diagonal"><use href="#arrow"/></svg></button>
+        </article>
+        <article>
+          <div class="cover oshisen"><img src="./assets/photos/oshisen.webp" loading="lazy" alt="パソコンとスマートフォンでオシセン！を紹介する共同代表の二人"></div>
+          <h3><img src="./assets/oshisen.webp" alt="">オシセン！ <small>共同代表</small></h3>
+          <p>有権者と政治家の距離を縮める選挙メディア。政策への考え方を候補者と比較できるボートマッチを開発しました。</p>
+          <button data-project="oshisen" aria-haspopup="dialog" aria-label="オシセン！の活動とメディア掲載">活動とメディア掲載 <svg class="arrow diagonal"><use href="#arrow"/></svg></button>
+        </article>
+        <article>
+          <div class="cover cafe"><img src="./assets/photos/cafe.webp" loading="lazy" alt="土浦第一高等学校の哲学カフェで一ノ瀬正樹先生と"></div>
+          <h3><img src="./assets/cafe.svg" alt="">哲学カフェ <small>部長</small></h3>
+          <p>身近な問いを持ち寄り、立場を越えて考える対話の場。学校の外にも活動を広げ、『放課後の哲学』を出版しました。</p>
+          <button data-project="cafe" aria-haspopup="dialog" aria-label="哲学カフェの活動と出版">活動と出版 <svg class="arrow diagonal"><use href="#arrow"/></svg></button>
+        </article>
+      </div>
+      <div class="honors">
+        <h3>Awards <small>安心マップの受賞歴</small></h3>
+        <ul>
+          <li><time>2026</time><span>第11回 慶應医学部主催 健康医療ベンチャー大賞</span><strong>学生ビジネスチャレンジ部門 第3位</strong></li>
+          <li><time>2026</time><span>TOKYO STARTUP GATEWAY</span><strong>ダブル受賞</strong></li>
+          <li><time>2026</time><span>MATSUE Tech-Product Award</span><strong>ビジョン賞</strong></li>
+          <li><time>2025</time><span>茨城県学生ビジネスプランコンテスト</span><strong>オーディエンス賞を含むダブル受賞</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section wrap story" id="story">
+      <div class="story-intro">
+        <h2>Story</h2>
+        <figure>
+          <img src="./assets/photos/boston.webp" width="935" height="701" loading="lazy" alt="アメリカ研修でボストンの洪水対策を発表する様子">
+          <figcaption>アメリカ研修での発表 <span class="mono">Boston, MA</span></figcaption>
+        </figure>
+      </div>
+      <ol class="chapters">
+        <li>
+          <h3>剣道に明け暮れた日々</h3>
+          <p>小中学生の頃は剣道に夢中で、全国大会にも出場しました。茨城県立土浦第一高等学校に進学すると、今度は学問にのめり込みました。哲学カフェの部長を務める一方で、数学の最適化に興味を持ちました。</p>
+        </li>
+        <li>
+          <h3>蟻の巣から都市を考える</h3>
+          <p>人も交通も自然環境も、互いに影響し合う都市をどう設計するか。アメリカ研修ではボストンの洪水に注目し、蟻のコロニーをヒントに、水の流れに柔軟に対応する都市構造を考えました。この提案をハーバード大学とMITで発表しました。</p>
+        </li>
+        <li>
+          <h3>まちをつくるのは誰か</h3>
+          <p>市民カフェに参加して、都市はそこに暮らす人のためにあり、その人たち自身がつくるものだと気づきました。都市の設計に夢中だった僕の関心は、一人ひとりが日々どう判断するのかに移っていきました。</p>
+        </li>
+        <li>
+          <h3>受診先を選ぶ。投票先を選ぶ。</h3>
+          <p>安心マップを立ち上げ、聞き取りと開発を繰り返しました。その経験を生かし、オシセン！では選挙の情報を届ける仕組みをつくりました。どちらの現場でも、選択肢の見せ方ひとつで判断が変わり得ることを実感しました。</p>
+        </li>
+        <li>
+          <h3>意思決定をモデルにする</h3>
+          <p>人は情報を受け取ってから、どうやって自分の答えを出すのか。この過程をモデルにしたくて、AIエージェントの開発を始めました。複雑系の考え方に出会い、個々の選択が積み重なって社会全体の動きになる過程にも興味を持ちました。</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section wrap" id="vision">
+      <h2>Vision</h2>
+      <div class="stages">
+        <article>
+          <span class="phase">Past</span>
+          <h3>選択をシミュレートする</h3>
+          <p>安心マップとオシセン！で扱ってきた受診と投票。情報の提示が人の選択にどう影響するかを、シミュレーションで考えてきました。</p>
+        </article>
+        <article>
+          <span class="phase">Now</span>
+          <h3>構成的自律性を持つAI</h3>
+          <p>自ら判断の基準を組み立てるAIを開発しています。哲学で考えてきた「主体とは何か」という問いを、実際に動くシステムをつくりながら追っています。</p>
+          <p class="app">AIネイティブアプリ「からだOS」も構想中です。</p>
+        </article>
+        <article>
+          <span class="phase">Next</span>
+          <h3>量子計算で社会を探る</h3>
+          <p>一人ひとりの意思決定が社会という複雑なシステムをどう形づくるのか。社会学と自然科学をつなぎ、量子コンピュータを使ったシミュレーションに挑みたいです。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <p class="future" lang="en">FUTURE IS NEAR<span>.</span></p>
+      <div class="links">
+        <h2>Contact</h2>
+        <a href="mailto:takeuchi.rui.ac@gmail.com">takeuchi.rui.ac@gmail.com <svg class="arrow diagonal"><use href="#arrow"/></svg></a>
+        <a href="https://github.com/Louis-Takeuchi">GitHub <svg class="arrow diagonal"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="bottom">
+        <small>© 2026 Rui Takeuchi</small>
+        <a class="mono" href="#top">Back to top <svg class="arrow up"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog aria-labelledby="project-title">
+    <button class="circle close" aria-label="閉じる" autofocus><svg class="arrow"><use href="#plus"/></svg></button>
+    <div id="detail"></div>
+  </dialog>
+  <template id="anshin">
+    <h2 id="project-title">安心マップ</h2>
+    <p>休日の夜、子どもが急に熱を出したら、どこに相談すればいいのか。そんなときに地域の医療情報を見渡せるよう、聞き取りから設計、実装、運用までを手がけています。</p>
+    <h3>選択肢の示し方を検証する</h3>
+    <p>AIが示す選択肢は、利用者の判断を特定の方向へ誘導していないか。さまざまな背景を持つ800人の架空の利用者を設定し、AIがどんな提案をするかを調べています。安心マップに関する論文をJxivで公開しました。</p>
+    <h3>開発に使った技術</h3>
+    <p>FastAPI / Next.js / PostgreSQL / PostGIS</p>
+    <div class="awards">
+      <figure><img src="./assets/photos/ibaraki.webp" alt="茨城県学生ビジネスプランコンテストでの表彰"><figcaption>茨城・2025年</figcaption></figure>
+      <figure><img src="./assets/photos/matsue.webp" alt="松江でのビジョン賞の表彰"><figcaption>松江・2026年</figcaption></figure>
+    </div>
+  </template>
+  <template id="oshisen">
+    <h2 id="project-title">オシセン！</h2>
+    <p>選挙で自分の考えに近い候補者を、どのように見つけるか。共同代表として選挙メディアを運営し、質問に答えると候補者との政策の一致度がわかるボートマッチを開発しました。</p>
+    <h3>メディア掲載・放送</h3>
+    <ul>
+      <li>読売新聞 茨城版に掲載</li>
+      <li>毎日新聞 茨城版に掲載</li>
+      <li>LuckyFM 茨城放送で紹介</li>
+    </ul>
+    <h3>研究</h3>
+    <p>オシセン！に関する論文をJxivで公開しました。</p>
+  </template>
+  <template id="cafe">
+    <h2 id="project-title">哲学カフェ</h2>
+    <p>自分の考えが、誰かと話すうちに変わっていく。そのとき、考えている「私」とは何なのか。哲学カフェでは、こうした問いを持ち寄って対話を重ねています。</p>
+    <h3>対話の場づくり</h3>
+    <ul>
+      <li>日本哲学会会長の一ノ瀬正樹先生を招いた会を複数回開催</li>
+      <li>校外でも哲学カフェを開催</li>
+    </ul>
+    <h3>出版・寄稿</h3>
+    <ul>
+      <li>『放課後の哲学』を出版</li>
+      <li>NEWSつくばにコラム掲載</li>
+    </ul>
+    <h3>対話から開発へ</h3>
+    <p>主体とそれを取り巻くシステムの関係を論文のテーマにしています。哲学カフェでの経験を生かし、議論を支えるプロダクトも構想しています。</p>
+  </template>
+</body>
+</html>
